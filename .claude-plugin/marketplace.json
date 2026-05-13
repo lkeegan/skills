@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "ssc",
+  "owner": {
+    "name": "Scientific Software Center, Heidelberg University",
+    "email": "ssc@iwr.uni-heidelberg.de"
+  },
+  "description": "Agent skills for SSC scientific-software workflows",
+  "plugins": [
+    {
+      "name": "new-python-project",
+      "source": "./plugins/new-python-project",
+      "description": "Scaffold a new Python package using the SSC cookiecutter",
+      "category": "scaffolding",
+      "tags": ["python", "cookiecutter", "ssc"]
+    },
+    {
+      "name": "new-cpp-project",
+      "source": "./plugins/new-cpp-project",
+      "description": "Scaffold a new C++ project using the SSC cookiecutter",
+      "category": "scaffolding",
+      "tags": ["cpp", "cookiecutter", "ssc"]
+    }
+  ]
+}

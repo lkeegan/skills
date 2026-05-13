@@ -1,0 +1,4 @@
+interface:
+  display_name: "New Python Project"
+  short_description: "Scaffold SSC Python packages"
+  default_prompt: "Use $new-python-project to create a new Python package from the SSC cookiecutter."

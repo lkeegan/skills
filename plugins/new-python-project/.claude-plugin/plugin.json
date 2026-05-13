@@ -1,0 +1,10 @@
+{
+  "name": "new-python-project",
+  "description": "Scaffold a new Python package using the SSC cookiecutter (github.com/ssciwr/cookiecutter-python-package)",
+  "version": "0.1.0",
+  "author": {
+    "name": "Scientific Software Center, Heidelberg University"
+  },
+  "homepage": "https://github.com/ssciwr/cookiecutter-python-package",
+  "license": "MIT"
+}

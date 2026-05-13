@@ -1,0 +1,4 @@
+interface:
+  display_name: "New C++ Project"
+  short_description: "Scaffold SSC C++ projects"
+  default_prompt: "Use $new-cpp-project to create a new C++ project from the SSC cookiecutter."

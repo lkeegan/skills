@@ -1,0 +1,10 @@
+{
+  "name": "new-cpp-project",
+  "description": "Scaffold a new C++ project using the SSC cookiecutter (github.com/ssciwr/cookiecutter-cpp-project)",
+  "version": "0.1.0",
+  "author": {
+    "name": "Scientific Software Center, Heidelberg University"
+  },
+  "homepage": "https://github.com/ssciwr/cookiecutter-cpp-project",
+  "license": "MIT"
+}
