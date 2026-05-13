@@ -11,23 +11,44 @@ The skill wraps [`ssciwr/cookiecutter-python-package`](https://github.com/ssciwr
 
 ## Gather inputs
 
-Ask the user for the following in a single consolidated message, pre-filling the suggested defaults. Do not prompt one variable at a time.
+First, extract any values the user already gave. Then ask at most one follow-up question before running cookiecutter. Do not prompt one variable at a time, and do not ask a separate "which features do you want?" question unless the user explicitly asked to customize features.
 
-- `project_name` - human-readable name, e.g. `"My Analysis Tool"` (required)
-- `remote_url` - git remote URL, e.g. `https://github.com/user/repo`, or `None` to skip (default: `None`)
-- `full_name` - author name (required)
-- `license` - one of `MIT`, `BSD-2`, `GPL-3.0`, `LGPL-3.0`, `None` (default: `MIT`)
-- `github_actions_ci` - `Yes` | `No` (default: `Yes` if `remote_url` is a github.com URL, else `No`)
-- `gitlab_ci` - `Yes` | `No` (default: `Yes` if `remote_url` is a gitlab URL, else `No`)
-- `notebooks` - Jupyter notebooks for docs/demo: `Yes` | `No` (default: `No`)
-- `commandlineinterface` - generate a `click`-based CLI: `Yes` | `No` (default: `No`)
-- `version_management` - `manually` | `setuptools_scm` (default: `setuptools_scm`)
+Required before running:
 
-`project_slug` (the generated directory name) is auto-derived from `remote_url` or `project_name`. Do not ask for it.
+- `project_name` - human-readable name, e.g. `"My Analysis Tool"`
+- `full_name` - author name
+
+Optional values and defaults:
+
+- `parent_directory` - current working directory, unless the user asked for a different location
+- `remote_url` - git remote URL, e.g. `https://github.com/user/repo`; default `None`
+- `license` - one of `MIT`, `BSD-2`, `GPL-3.0`, `LGPL-3.0`, `None`; default `MIT`
+- `github_actions_ci` - `Yes` if `remote_url` is a GitHub URL, otherwise `No`
+- `gitlab_ci` - `Yes` if `remote_url` is a GitLab URL, otherwise `No`
+- `notebooks` - default `No`
+- `commandlineinterface` - default `No`
+- `version_management` - default `setuptools_scm`
+
+`project_slug` is auto-derived from `remote_url` or `project_name`. Do not ask for it.
+
+If any required value is missing, ask one concise question like:
+
+```text
+I can create this with the SSC Python cookiecutter. Please provide:
+- project name:
+- author name:
+- remote URL, or "None" (default: None):
+
+I will create it in the current directory and use defaults for the remaining options: MIT license, CI inferred from the remote URL, no notebooks, no CLI, setuptools_scm versioning.
+```
+
+If the user answers with only the required values or says to use defaults, proceed with the defaults above. Do not ask again for optional values.
 
 ## Run the cookiecutter
 
-The cookiecutter creates a new subdirectory inside the current working directory. Confirm the parent directory with the user before running.
+Before calling any tool, verify every placeholder in the command below has a concrete value. Never call a tool with `<value>`, `<value-or-None>`, `<Yes|No>`, or any other placeholder still present.
+
+Run the command from `parent_directory`; by default this is the current working directory. The cookiecutter creates a new subdirectory there.
 
 ```bash
 uvx cookiecutter --no-input gh:ssciwr/cookiecutter-python-package \
